@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduLearn - Aprendizaje Digital Personalizado</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>EduLearn</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#cursos" class="nav-link">Cursos</a>
+                <a href="#progreso" class="nav-link">Progreso</a>
+                <a href="#perfil" class="nav-link">Perfil</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-login" id="loginBtn">Iniciar Sesión</button>
+                <button class="btn-register" id="registerBtn">Registrarse</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Aprendizaje Digital <span class="highlight">Personalizado</span></h1>
+            <p class="hero-description">
+                Descubre tu potencial con nuestra plataforma de aprendizaje adaptativa que se ajusta a tu ritmo y estilo de aprendizaje único.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-primary" id="startLearningBtn">Comenzar Aprendizaje</button>
+                <button class="btn-secondary" id="exploreBtn">Explorar Cursos</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="learning-illustration">
+                <i class="fas fa-brain"></i>
+                <i class="fas fa-book-open"></i>
+                <i class="fas fa-lightbulb"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">¿Por qué elegir EduLearn?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-user-cog"></i>
+                    </div>
+                    <h3>Personalización Total</h3>
+                    <p>Algoritmos inteligentes que adaptan el contenido a tu nivel y preferencias de aprendizaje.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Seguimiento de Progreso</h3>
+                    <p>Monitorea tu evolución con métricas detalladas y análisis de rendimiento en tiempo real.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Flexibilidad Total</h3>
+                    <p>Aprende a tu ritmo, cuando y donde quieras. Sin horarios fijos ni presiones.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Certificaciones</h3>
+                    <p>Obtén certificados reconocidos al completar cursos y alcanzar objetivos de aprendizaje.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="cursos" class="courses">
+        <div class="container">
+            <h2 class="section-title">Cursos Disponibles</h2>
+            <div class="course-filters">
+                <button class="filter-btn active" data-category="all">Todos</button>
+                <button class="filter-btn" data-category="programming">Programación</button>
+                <button class="filter-btn" data-category="design">Diseño</button>
+                <button class="filter-btn" data-category="business">Negocios</button>
+                <button class="filter-btn" data-category="languages">Idiomas</button>
+            </div>
+            <div class="courses-grid" id="coursesGrid">
+                <!-- Los cursos se cargarán dinámicamente -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section id="progreso" class="progress-section">
+        <div class="container">
+            <h2 class="section-title">Tu Progreso</h2>
+            <div class="progress-dashboard">
+                <div class="progress-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="coursesCompleted">0</h3>
+                            <p>Cursos Completados</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="hoursLearned">0</h3>
+                            <p>Horas de Estudio</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="achievements">0</h3>
+                            <p>Logros Desbloqueados</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="progress-chart">
+                    <canvas id="progressChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="perfil" class="profile-section">
+        <div class="container">
+            <h2 class="section-title">Mi Perfil</h2>
+            <div class="profile-content">
+                <div class="profile-info">
+                    <div class="profile-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="profile-details">
+                        <h3 id="userName">Usuario</h3>
+                        <p id="userEmail">usuario@ejemplo.com</p>
+                        <div class="profile-level">
+                            <span>Nivel: </span>
+                            <span id="userLevel">Principiante</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="profile-settings">
+                    <h3>Configuración de Aprendizaje</h3>
+                    <div class="setting-item">
+                        <label for="learningStyle">Estilo de Aprendizaje:</label>
+                        <select id="learningStyle">
+                            <option value="visual">Visual</option>
+                            <option value="auditory">Auditivo</option>
+                            <option value="kinesthetic">Kinestésico</option>
+                            <option value="mixed">Mixto</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="difficulty">Nivel de Dificultad:</label>
+                        <select id="difficulty">
+                            <option value="beginner">Principiante</option>
+                            <option value="intermediate">Intermedio</option>
+                            <option value="advanced">Avanzado</option>
+                        </select>
+                    </div>
+                    <div class="setting-item">
+                        <label for="dailyGoal">Meta Diaria (minutos):</label>
+                        <input type="number" id="dailyGoal" min="15" max="180" value="30">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Iniciar Sesión</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email:</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña:</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Iniciar Sesión</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Registrarse</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">Nombre:</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Email:</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Contraseña:</label>
+                    <input type="password" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Registrarse</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EduLearn</h3>
+                    <p>Transformando la educación a través de la tecnología personalizada.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Enlaces</h3>
+                    <ul>
+                        <li><a href="#inicio">Inicio</a></li>
+                        <li><a href="#cursos">Cursos</a></li>
+                        <li><a href="#progreso">Progreso</a></li>
+                        <li><a href="#perfil">Perfil</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>Email: info@edulearn.com</p>
+                    <p>Teléfono: +1 234 567 890</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 EduLearn. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
